@@ -1,29 +1,48 @@
+/**
+ * Represents a two-dimensional rectangle defined by its width and height.
+ */
 public class Rectangle {
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
-    public Rectangle(double w,double h){
-        this.width=w;
-        this.height=h;
-    }
+  /**
+   * Constructs a new rectangle with the specified width and height.
+   *
+   * @param width  the width of the rectangle
+   * @param height the height of the rectangle
+   */
+  public Rectangle(double width, double height) {
+    this.width = width;
+    this.height = height;
+  }
 
-    public double area(){
-        return width*height;
-    }
+  /**
+   * Calculates and returns the area of this rectangle.
+   *
+   * @return the product of the width and height
+   */
+  public double area() {
+    return width * height;
+  }
 
-    /**
-     * scales the rectangle
-     * @param factor
-     */
-    public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
-    }
+  /**
+   * Scales both the width and height of this rectangle by the specified factor.
+   *
+   * @param factor the multiplier to apply to the dimensions
+   */
+  public void scale(double factor) {
+    width *= factor;
+    height *= factor;
+  }
 
-    public boolean isLargerThan(Rectangle other){
-        if(area() > other.area())
-            return true;
-        else
-            return false;
-    }
+  /**
+   * Compares the area of this rectangle to the area of another rectangle.
+   *
+   * @param other the other rectangle to compare against
+   * @return {@code true} if this rectangle has a strictly greater area than {@code other};
+   *     {@code false} otherwise
+   */
+  public boolean isLargerThan(Rectangle other) {
+    return area() > other.area();
+  }
 }
