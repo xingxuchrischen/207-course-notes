@@ -109,7 +109,17 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    if (path.length() == 0) {
+      return root;
+    }
+
+    String rest = path.substring(1); // drops the first character
+
+    if (path.charAt(0) == 'l') {
+      return left.retrieve(rest);
+    } else {
+      return right.retrieve(rest);
+    }
   }
 
   /**
@@ -170,22 +180,35 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+    NumberTriangle[] previous = new NumberTriangle[0];
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
     String line = br.readLine();
     while (line != null) {
-
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
-
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+      String[] parts = line.trim().split(" ");
 
+      NumberTriangle[] current = new NumberTriangle[parts.length];
+      for (int i = 0; i < parts.length; i++) {
+        current[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+      }
+
+      if (top == null) {
+        top = current[0];
+      }
+
+      for (int i = 0; i < previous.length; i++) {
+        previous[i].setLeft(current[i]);
+        previous[i].setRight(current[i + 1]);
+      }
+
+      previous = current;
+      
       // read the next line
       line = br.readLine();
     }
