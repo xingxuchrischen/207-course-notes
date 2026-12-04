@@ -21,12 +21,11 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        // TODO: complete
-        n = Math.abs(n);
         int sum = 0;
 
-        while (n > 0) { // Should be 0 after there is no digits to divide
-            sum += n % 10; // Gets the the last digit
+        while (n != 0) { // Reaches 0 once there are no digits left
+            // Math.abs is applied per digit because Math.abs(Integer.MIN_VALUE) is still negative
+            sum += Math.abs(n % 10); // Gets the last digit
             n /= 10; // Removes the last digit since it is integer division
         }
 
