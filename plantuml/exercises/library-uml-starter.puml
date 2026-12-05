@@ -27,4 +27,71 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+interface Borrowable {
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+}
+
+class Book {
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+}
+
+class DVD {
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+}
+
+class ReferenceItem {
+}
+
+abstract class Person {
+}
+
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + logIn(memberNumber : String) : boolean
+  + borrow(item : Borrowable) : void
+  + placeHold(item : Borrowable) : void
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Library {
+  + addItem(item : Item) : void
+}
+
+class Loan {
+  - dueDate : LocalDate
+}
+
+class Hold {
+}
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Person <|-- Member
+Person <|-- Librarian
+
+Library --> "*" Item
+Library --> "*" Loan
+Library --> "*" Hold
+
+Loan --> "1" Member
+Loan --> "1" Borrowable
+
+Hold --> "1" Member
+Hold --> "1" Borrowable
+
+Librarian --> Library
+
 @enduml
